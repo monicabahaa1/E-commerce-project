@@ -1,0 +1,27 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+# dbt generated directories
+target/
+dbt_packages/
+logs/
+
+# Profiles (حساس جداً، مفروض ميترفعش أبداً)
+profiles.yml
+.user.yml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Virtual environments (لو مستخدم بايثون في نفس الفولدر)
+venv/
+env/
+.venv/
