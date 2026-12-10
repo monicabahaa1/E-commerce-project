@@ -25,3 +25,5 @@ Thumbs.db
 venv/
 env/
 .venv/
+airflow/.env
+airflow/dags/test.py
