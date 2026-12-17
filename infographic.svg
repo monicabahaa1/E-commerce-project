@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="2560" viewBox="0 0 1400 2560" font-family="Inter, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect x="0" y="0" width="1400" height="2560" rx="0" fill="#EEF2F6"/>
+<rect x="0" y="0" width="1400" height="250" rx="0" fill="#12263A"/>
+<text x="60" y="110" font-size="52" font-weight="700" fill="#FFFFFF" text-anchor="start" >E-Commerce Data Engineering Pipeline</text>
+<text x="60" y="160" font-size="22" font-weight="400" fill="#C9D6E3" text-anchor="start" >Apache Airflow orchestrates dbt on Databricks, from raw CDC data to analytics-ready Gold tables</text>
+<text x="60" y="210" font-size="16" font-weight="400" fill="#8FA5BA" text-anchor="start" >DEPI graduation project  |  Technical documentation v1.0  |  December 2026</text>
+<rect x="1180" y="60" width="40" height="40" rx="20" fill="#A9693B"/>
+<rect x="1230" y="60" width="40" height="40" rx="20" fill="#7C8A9A"/>
+<rect x="1280" y="60" width="40" height="40" rx="20" fill="#C99A1E"/>
+<rect x="60" y="280" width="240" height="110" rx="12" fill="#FFFFFF"/>
+<text x="82" y="345" font-size="50" font-weight="800" fill="#12263A" text-anchor="start" >6</text>
+<text x="116" y="345" font-size="1" font-weight="400" fill="#12263A" text-anchor="start" ></text>
+<text x="82" y="374" font-size="15" font-weight="500" fill="#4A5D70" text-anchor="start" >Bronze source tables</text>
+<rect x="320" y="280" width="240" height="110" rx="12" fill="#FFFFFF"/>
+<text x="342" y="345" font-size="50" font-weight="800" fill="#12263A" text-anchor="start" >6</text>
+<text x="376" y="345" font-size="1" font-weight="400" fill="#12263A" text-anchor="start" ></text>
+<text x="342" y="374" font-size="15" font-weight="500" fill="#4A5D70" text-anchor="start" >Silver incremental models</text>
+<rect x="580" y="280" width="240" height="110" rx="12" fill="#FFFFFF"/>
+<text x="602" y="345" font-size="50" font-weight="800" fill="#12263A" text-anchor="start" >1</text>
+<text x="636" y="345" font-size="1" font-weight="400" fill="#12263A" text-anchor="start" ></text>
+<text x="602" y="374" font-size="15" font-weight="500" fill="#4A5D70" text-anchor="start" >One Big Table (obt_b)</text>
+<rect x="840" y="280" width="240" height="110" rx="12" fill="#FFFFFF"/>
+<text x="862" y="345" font-size="50" font-weight="800" fill="#12263A" text-anchor="start" >5</text>
+<text x="896" y="345" font-size="1" font-weight="400" fill="#12263A" text-anchor="start" ></text>
+<text x="862" y="374" font-size="15" font-weight="500" fill="#4A5D70" text-anchor="start" >Gold SCD2 snapshots</text>
+<rect x="1100" y="280" width="240" height="110" rx="12" fill="#FFFFFF"/>
+<text x="1122" y="345" font-size="50" font-weight="800" fill="#12263A" text-anchor="start" >10</text>
+<text x="1192" y="345" font-size="1" font-weight="400" fill="#12263A" text-anchor="start" ></text>
+<text x="1122" y="374" font-size="15" font-weight="500" fill="#4A5D70" text-anchor="start" >Airflow tasks, in sequence</text>
+<text x="60" y="450" font-size="30" font-weight="700" fill="#12263A" text-anchor="start" >How the data flows</text>
+<rect x="1290" y="480" width="50" height="930" rx="10" fill="#1E8E8A"/>
+<rect x="60" y="480" width="1200" height="90" rx="12" fill="#FFFFFF"/>
+<rect x="80" y="500" width="260" height="50" rx="8" fill="#DDE5EC"/>
+<text x="210" y="531" font-size="17" font-weight="600" fill="#12263A" text-anchor="middle" >Operational sources</text>
+<line x1="340" y1="525" x2="420" y2="525" stroke="#12263A" stroke-width="2"/>
+<path d="M420 517 L420 533 L434 525 Z" fill="#12263A"/>
+<rect x="434" y="500" width="300" height="50" rx="8" fill="#1E8E8A"/>
+<text x="584" y="531" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle" >Databricks CDC job</text>
+<text x="760" y="531" font-size="15" font-weight="500" fill="#4A5D70" text-anchor="start" >Triggered and polled by Airflow task ingest_cdc</text>
+<path d="M651 580 L669 580 L660 594 Z" fill="#12263A"/>
+<rect x="60" y="600" width="1200" height="140" rx="12" fill="#FFFFFF"/>
+<rect x="60" y="600" width="220" height="140" rx="12" fill="#A9693B"/>
+<rect x="250" y="600" width="30" height="140" rx="0" fill="#A9693B"/>
+<text x="80" y="646" font-size="26" font-weight="800" fill="#FFFFFF" text-anchor="start" >Bronze</text>
+<text x="80" y="674" font-size="14" font-weight="500" fill="#FFFFFF" text-anchor="start" >ecommerce.bronze</text>
+<text x="80" y="716" font-size="13" font-weight="500" fill="#F3E3D5" text-anchor="start" >Raw ingested entities</text>
+<rect x="300" y="630" width="140" height="44" rx="8" fill="#C58555"/>
+<text x="370.0" y="658" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >orders</text>
+<rect x="460" y="630" width="140" height="44" rx="8" fill="#C58555"/>
+<text x="530.0" y="658" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >order_items</text>
+<rect x="620" y="630" width="140" height="44" rx="8" fill="#C58555"/>
+<text x="690.0" y="658" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >customers</text>
+<rect x="780" y="630" width="140" height="44" rx="8" fill="#C58555"/>
+<text x="850.0" y="658" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >products</text>
+<rect x="940" y="630" width="140" height="44" rx="8" fill="#C58555"/>
+<text x="1010.0" y="658" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >employees</text>
+<rect x="1100" y="630" width="140" height="44" rx="8" fill="#C58555"/>
+<text x="1170.0" y="658" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >stores</text>
+<text x="300" y="710" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >Each row carries created_timestamp, updated_timestamp and is_active</text>
+<path d="M651 750 L669 750 L660 764 Z" fill="#12263A"/>
+<rect x="60" y="770" width="1200" height="150" rx="12" fill="#FFFFFF"/>
+<rect x="60" y="770" width="220" height="150" rx="12" fill="#7C8A9A"/>
+<rect x="250" y="770" width="30" height="150" rx="0" fill="#7C8A9A"/>
+<text x="80" y="816" font-size="26" font-weight="800" fill="#FFFFFF" text-anchor="start" >Silver technical</text>
+<text x="80" y="844" font-size="14" font-weight="500" fill="#FFFFFF" text-anchor="start" >schema silver_t</text>
+<rect x="300" y="800" width="140" height="44" rx="8" fill="#7C8A9A"/>
+<text x="370.0" y="828" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >orders_t</text>
+<rect x="460" y="800" width="140" height="44" rx="8" fill="#7C8A9A"/>
+<text x="530.0" y="828" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >order_items_t</text>
+<rect x="620" y="800" width="140" height="44" rx="8" fill="#7C8A9A"/>
+<text x="690.0" y="828" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >customers_t</text>
+<rect x="780" y="800" width="140" height="44" rx="8" fill="#7C8A9A"/>
+<text x="850.0" y="828" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >products_t</text>
+<rect x="940" y="800" width="140" height="44" rx="8" fill="#7C8A9A"/>
+<text x="1010.0" y="828" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >employees_t</text>
+<rect x="1100" y="800" width="140" height="44" rx="8" fill="#7C8A9A"/>
+<text x="1170.0" y="828" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle" >stores_t</text>
+<text x="300" y="880" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >Incremental, one unique key per entity. Reads only rows newer than the target's latest updated_timestamp.</text>
+<text x="300" y="900" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >Adds processed_at to every row.</text>
+<path d="M651 930 L669 930 L660 944 Z" fill="#12263A"/>
+<rect x="60" y="950" width="1200" height="130" rx="12" fill="#FFFFFF"/>
+<rect x="60" y="950" width="220" height="130" rx="12" fill="#7C8A9A"/>
+<rect x="250" y="950" width="30" height="130" rx="0" fill="#7C8A9A"/>
+<text x="80" y="996" font-size="26" font-weight="800" fill="#FFFFFF" text-anchor="start" >Silver business</text>
+<text x="80" y="1024" font-size="14" font-weight="500" fill="#FFFFFF" text-anchor="start" >schema silver_b</text>
+<rect x="300" y="975" width="940" height="80" rx="10" fill="#DDE5EC"/>
+<text x="330" y="1008" font-size="20" font-weight="700" fill="#12263A" text-anchor="start" >obt_b: one denormalized table</text>
+<text x="330" y="1038" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >orders LEFT JOIN customers, order_items, products, employees, stores</text>
+<path d="M651 1090 L669 1090 L660 1104 Z" fill="#12263A"/>
+<rect x="60" y="1110" width="1200" height="190" rx="12" fill="#FFFFFF"/>
+<rect x="60" y="1110" width="220" height="190" rx="12" fill="#C99A1E"/>
+<rect x="250" y="1110" width="30" height="190" rx="0" fill="#C99A1E"/>
+<text x="80" y="1156" font-size="26" font-weight="800" fill="#FFFFFF" text-anchor="start" >Gold</text>
+<text x="80" y="1184" font-size="14" font-weight="500" fill="#FFFFFF" text-anchor="start" >schema gold</text>
+<rect x="300" y="1140" width="140" height="44" rx="8" fill="#D8AE3E"/>
+<text x="370.0" y="1168" font-size="15" font-weight="600" fill="#12263A" text-anchor="middle" >dim_customers</text>
+<rect x="460" y="1140" width="140" height="44" rx="8" fill="#D8AE3E"/>
+<text x="530.0" y="1168" font-size="15" font-weight="600" fill="#12263A" text-anchor="middle" >dim_employees</text>
+<rect x="620" y="1140" width="140" height="44" rx="8" fill="#D8AE3E"/>
+<text x="690.0" y="1168" font-size="15" font-weight="600" fill="#12263A" text-anchor="middle" >dim_orders</text>
+<rect x="780" y="1140" width="140" height="44" rx="8" fill="#D8AE3E"/>
+<text x="850.0" y="1168" font-size="15" font-weight="600" fill="#12263A" text-anchor="middle" >dim_products</text>
+<rect x="940" y="1140" width="140" height="44" rx="8" fill="#D8AE3E"/>
+<text x="1010.0" y="1168" font-size="15" font-weight="600" fill="#12263A" text-anchor="middle" >dim_stores</text>
+<rect x="1100" y="1140" width="140" height="44" rx="8" fill="#12263A"/>
+<text x="1170" y="1168" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle" >fact_orders</text>
+<text x="300" y="1216" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >Dimensions: dbt snapshots, timestamp strategy, SCD Type 2 history</text>
+<text x="300" y="1238" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >(dbt_valid_from, dbt_valid_to, open end 9999-12-31)</text>
+<text x="300" y="1268" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >Fact: order, item, product, store, employee and customer ids with quantity, unit_price, line_amount, total_amount</text>
+<path d="M651 1310 L669 1310 L660 1324 Z" fill="#12263A"/>
+<rect x="60" y="1330" width="1200" height="80" rx="12" fill="#FFFFFF"/>
+<rect x="60" y="1330" width="220" height="80" rx="12" fill="#DDE5EC"/>
+<rect x="250" y="1330" width="30" height="80" rx="0" fill="#DDE5EC"/>
+<text x="80" y="1378" font-size="24" font-weight="800" fill="#12263A" text-anchor="start" >Analytics</text>
+<text x="300" y="1362" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >Potential use cases: order volume, category performance,</text>
+<text x="300" y="1388" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >customer segmentation and store comparison</text>
+<text transform="translate(1322,945) rotate(-90)" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Apache Airflow orchestrates every step</text>
+<text x="60" y="1480" font-size="30" font-weight="700" fill="#12263A" text-anchor="start" >Airflow DAG: orchestrate</text>
+<text x="60" y="1510" font-size="16" font-weight="500" fill="#4A5D70" text-anchor="start" >Ten tasks run one after another. A failed task stops everything after it.</text>
+<rect x="60" y="1540" width="240" height="95" rx="12" fill="#FFFFFF"/>
+<circle cx="90" cy="1572" r="17" fill="#1E8E8A"/>
+<text x="90" y="1578" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" >1</text>
+<text x="116" y="1578" font-size="16" font-weight="700" fill="#12263A" text-anchor="start" >ingest_cdc</text>
+<text x="82" y="1612" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >Run the Databricks CDC job</text>
+<rect x="320" y="1540" width="240" height="95" rx="12" fill="#FFFFFF"/>
+<circle cx="350" cy="1572" r="17" fill="#1E8E8A"/>
+<text x="350" y="1578" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" >2</text>
+<text x="376" y="1578" font-size="16" font-weight="700" fill="#12263A" text-anchor="start" >clean_target</text>
+<text x="342" y="1612" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >Delete dbt target and logs</text>
+<rect x="580" y="1540" width="240" height="95" rx="12" fill="#FFFFFF"/>
+<circle cx="610" cy="1572" r="17" fill="#1E8E8A"/>
+<text x="610" y="1578" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" >3</text>
+<text x="636" y="1578" font-size="16" font-weight="700" fill="#12263A" text-anchor="start" >source_freshness</text>
+<text x="602" y="1612" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >dbt source freshness</text>
+<rect x="840" y="1540" width="240" height="95" rx="12" fill="#FFFFFF"/>
+<circle cx="870" cy="1572" r="17" fill="#1E8E8A"/>
+<text x="870" y="1578" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" >4</text>
+<text x="896" y="1578" font-size="16" font-weight="700" fill="#12263A" text-anchor="start" >silver_technical</text>
+<text x="862" y="1612" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >dbt run silver_t</text>
+<rect x="1100" y="1540" width="240" height="95" rx="12" fill="#FFFFFF"/>
+<circle cx="1130" cy="1572" r="17" fill="#1E8E8A"/>
+<text x="1130" y="1578" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" >5</text>
+<text x="1156" y="1578" font-size="14" font-weight="700" fill="#12263A" text-anchor="start" >silver_technical_tests</text>
+<text x="1122" y="1612" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >dbt test silver_t</text>
+<rect x="60" y="1655" width="240" height="95" rx="12" fill="#FFFFFF"/>
+<circle cx="90" cy="1687" r="17" fill="#1E8E8A"/>
+<text x="90" y="1693" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" >6</text>
+<text x="116" y="1693" font-size="16" font-weight="700" fill="#12263A" text-anchor="start" >silver_business</text>
+<text x="82" y="1727" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >dbt run silver_b</text>
+<rect x="320" y="1655" width="240" height="95" rx="12" fill="#FFFFFF"/>
+<circle cx="350" cy="1687" r="17" fill="#1E8E8A"/>
+<text x="350" y="1693" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" >7</text>
+<text x="376" y="1693" font-size="14" font-weight="700" fill="#12263A" text-anchor="start" >silver_business_tests</text>
+<text x="342" y="1727" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >dbt test silver_b</text>
+<rect x="580" y="1655" width="240" height="95" rx="12" fill="#FFFFFF"/>
+<circle cx="610" cy="1687" r="17" fill="#1E8E8A"/>
+<text x="610" y="1693" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" >8</text>
+<text x="636" y="1693" font-size="16" font-weight="700" fill="#12263A" text-anchor="start" >gold_ephemeral</text>
+<text x="602" y="1727" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >dbt run Gold projections</text>
+<rect x="840" y="1655" width="240" height="95" rx="12" fill="#FFFFFF"/>
+<circle cx="870" cy="1687" r="17" fill="#1E8E8A"/>
+<text x="870" y="1693" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" >9</text>
+<text x="896" y="1693" font-size="16" font-weight="700" fill="#12263A" text-anchor="start" >gold_dimensions</text>
+<text x="862" y="1727" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >dbt snapshot</text>
+<rect x="1100" y="1655" width="240" height="95" rx="12" fill="#FFFFFF"/>
+<circle cx="1130" cy="1687" r="17" fill="#1E8E8A"/>
+<text x="1130" y="1693" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle" >10</text>
+<text x="1156" y="1693" font-size="16" font-weight="700" fill="#12263A" text-anchor="start" >gold_facts</text>
+<text x="1122" y="1727" font-size="14" font-weight="500" fill="#4A5D70" text-anchor="start" >dbt run Gold fact</text>
+<text x="60" y="1810" font-size="30" font-weight="700" fill="#12263A" text-anchor="start" >How the source tables relate</text>
+<rect x="60" y="1850" width="200" height="56" rx="10" fill="#12263A"/>
+<text x="160" y="1884" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >customers</text>
+<rect x="400" y="1850" width="200" height="56" rx="10" fill="#12263A"/>
+<text x="500" y="1884" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >orders</text>
+<rect x="740" y="1850" width="200" height="56" rx="10" fill="#12263A"/>
+<text x="840" y="1884" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >order_items</text>
+<rect x="1080" y="1850" width="200" height="56" rx="10" fill="#12263A"/>
+<text x="1180" y="1884" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >products</text>
+<rect x="60" y="1990" width="200" height="56" rx="10" fill="#12263A"/>
+<text x="160" y="2024" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >employees</text>
+<rect x="400" y="1990" width="200" height="56" rx="10" fill="#12263A"/>
+<text x="500" y="2024" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle" >stores</text>
+<line x1="260" y1="1878" x2="400" y2="1878" stroke="#12263A" stroke-width="2"/>
+<text x="330.0" y="1866" font-size="13" font-weight="600" fill="#4A5D70" text-anchor="middle" >customer_id</text>
+<line x1="600" y1="1878" x2="740" y2="1878" stroke="#12263A" stroke-width="2"/>
+<text x="670.0" y="1866" font-size="13" font-weight="600" fill="#4A5D70" text-anchor="middle" >order_id</text>
+<line x1="940" y1="1878" x2="1080" y2="1878" stroke="#12263A" stroke-width="2"/>
+<text x="1010.0" y="1866" font-size="13" font-weight="600" fill="#4A5D70" text-anchor="middle" >product_id</text>
+<line x1="500" y1="1906" x2="500" y2="1990" stroke="#12263A" stroke-width="2"/>
+<text x="512" y="1953" font-size="13" font-weight="600" fill="#4A5D70" text-anchor="start" >store_id</text>
+<line x1="260" y1="2018" x2="400" y2="2018" stroke="#12263A" stroke-width="2"/>
+<text x="330" y="2006" font-size="13" font-weight="600" fill="#4A5D70" text-anchor="middle" >store_id</text>
+<rect x="740" y="1975" width="520" height="86" rx="10" fill="#F6E4E0" stroke="#B5483A" stroke-width="1.5"/>
+<text x="762" y="2008" font-size="15" font-weight="700" fill="#B5483A" text-anchor="start" >Watch out: employees join orders only through store_id.</text>
+<text x="762" y="2032" font-size="14" font-weight="500" fill="#6B2E25" text-anchor="start" >Every order line repeats once per employee in the store,</text>
+<text x="762" y="2052" font-size="14" font-weight="500" fill="#6B2E25" text-anchor="start" >so facts and totals can be inflated until this is fixed.</text>
+<rect x="60" y="2110" width="600" height="290" rx="12" fill="#FFFFFF"/>
+<rect x="60" y="2110" width="600" height="8" rx="4" fill="#1E8E8A"/>
+<text x="84" y="2155" font-size="22" font-weight="700" fill="#12263A" text-anchor="start" >What the pipeline already does</text>
+<circle cx="90" cy="2187" r="5" fill="#1E8E8A"/>
+<text x="108" y="2192" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >Incremental Silver models with per-entity keys</text>
+<circle cx="90" cy="2221" r="5" fill="#1E8E8A"/>
+<text x="108" y="2226" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >SCD2-style history through dbt snapshots</text>
+<circle cx="90" cy="2255" r="5" fill="#1E8E8A"/>
+<text x="108" y="2260" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >Test steps after each Silver layer</text>
+<circle cx="90" cy="2289" r="5" fill="#1E8E8A"/>
+<text x="108" y="2294" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >Local Airflow on Docker Compose (Celery, Redis)</text>
+<circle cx="90" cy="2323" r="5" fill="#1E8E8A"/>
+<text x="108" y="2328" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >Separate Bronze, Silver and Gold schemas</text>
+<rect x="680" y="2110" width="600" height="290" rx="12" fill="#FFFFFF"/>
+<rect x="680" y="2110" width="600" height="8" rx="4" fill="#B5483A"/>
+<text x="704" y="2155" font-size="22" font-weight="700" fill="#12263A" text-anchor="start" >What to fix next</text>
+<circle cx="710" cy="2187" r="5" fill="#B5483A"/>
+<text x="728" y="2192" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >Remove the employee fan-out from the fact table</text>
+<circle cx="710" cy="2221" r="5" fill="#B5483A"/>
+<text x="728" y="2226" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >Keep order and order-item grain separate in dim_orders</text>
+<circle cx="710" cy="2255" r="5" fill="#B5483A"/>
+<text x="728" y="2260" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >Add a lookback window so late rows are not skipped</text>
+<circle cx="710" cy="2289" r="5" fill="#B5483A"/>
+<text x="728" y="2294" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >Join facts to the dimension version valid at order time</text>
+<circle cx="710" cy="2323" r="5" fill="#B5483A"/>
+<text x="728" y="2328" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >Add a DAG schedule, retries and a timeout</text>
+<circle cx="710" cy="2357" r="5" fill="#B5483A"/>
+<text x="728" y="2362" font-size="16" font-weight="500" fill="#33485C" text-anchor="start" >Mask PII and salary fields</text>
+<rect x="0" y="2450" width="1400" height="110" rx="0" fill="#12263A"/>
+<text x="60" y="2495" font-size="17" font-weight="600" fill="#C9D6E3" text-anchor="start" >Databricks  |  dbt Core + dbt-databricks  |  Apache Airflow 3  |  Docker Compose  |  Python + uv</text>
+<text x="60" y="2530" font-size="16" font-weight="500" fill="#8FA5BA" text-anchor="start" >github.com/monicabahaa1/E-commerce-project  (branch feat/dbt-snapshots-airflow)</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNjUwM2FjMy01MzViLTQxZjMtOGQzZS0yYjZkYTJlZmYzMmYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaKMRl4T7CkTHfDxEZQcH+1wAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmZGVlNmE2ZS0xZDY5LTRlN2ItOWNiMS1jNzRiYjUwMWRlYWRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNob3HMdAr8RrmUn/2JBEFFuQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggB1vS4+hTA9LPi6c/BXYF/T6I1fC8S/aL2De6thtcSjikZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGRhWF3Mk8vlNMCG1CrwC94AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDdv9z3e155F1YtjWFe803wE7GvnnVF8GpVbX+znrFeuZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GVb7Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU2NTAzYWMzLTUzNWItNDFmMy04ZDNlLTJiNmRhMmVmZjMyZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjhhNzE3ODdjLTEyMTQtNDY3Ni05MzczLTMyY2MzZTdhYTExZHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCAHW9Lj6FMD0s+Lpz8FdgX9PojV8LxL9ovYN7q2G1xKOKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggFeRtk1JL7zZf4EK/HJiVIbCB646ZOm0G1N++ejWVjnqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggoGB1bwUA2Q9YwlDXE7ZuZERdo0U+dW5JwuR8whJHI850Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQIW82XSYmHmo9WN/yPeLaBqonHzDrK0Kp2W3ALYAvPhPr0MAFkZXQ/F/Og3W72jjjbWqy+ZA940LjcbYiJtfp4U=</c2pa:manifest></metadata></svg>
