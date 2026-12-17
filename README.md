@@ -1,1 +1,1 @@
-![Project infographic](docs/infographic.svg)
+![Project infographic](infographic.svg)
